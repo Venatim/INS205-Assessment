@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timothy Olujobi Yinka - INS205</title>
+    <style>
+        /* this sets the dark background for the whole page */
+        body {background-color: #1a1a2e;
+              font-family: Arial, sans-serif;
+              color: #e0e0e0;
+              margin: 0;
+              padding: 20px;
+              }
+        /* this style the heading */
+        h1 {text-align: center;
+               color: #5891ac;
+               font-size: 36px;
+               border: 2px solid #2c3e50;
+               padding: 10px;
+               }
+        /* this style each section */
+        section {margin: 20px auto;
+                 max-width: 800px;
+                    padding: 20px;
+                    border: 1px solid #d584ee;
+                    border-radius: 8px;
+                    }
+        /*this styles section subheadings */
+        h2 {color: #a0c4ff;
+            border-bottom: 1px solid #a0c4ff;
+            padding-bottom: 5px;
+            }
+        /* this styles the send email button */
+        button {background-color: #c6e6c7;
+                color: rgb(54, 12, 12);
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                }
+    </style>
+</head> 
+<body>
+<h1>Timothy Olujobi Yinka - INS205 Assessment</h1>
+<!-- section 1: About me -->
+<section>
+    <h2>About Me</h2>
+    <p><strong>Full name:</strong> Timothy Olujobi Yinka</p>
+    <p><strong>Department:</strong> Computing Science</p>
+    <p><strong>Matriculation Number:</strong> UJ-2020-ns-1447</p>
+    <p><strong>Level:</strong> 200L</p>
+    <p><strong>Hobbies:</strong> I enjoy playing basketball, coding, and sleeping.</p>
+    <p><strong>Height:</strong> 6'7 feet</p>
+</section>
+<!-- section 2: About this page -->
+ <section>
+    <h2>About This Page</h2>
+    <p>This is a static web page built as an assessment for <strong>INS205 - Application Design And Development</strong>, a 200l course in the Department of Computing Science University of Jos.</p>
+    <p> The page was built using only <strong>HTML</strong> and <strong>CSS</strong>, demostrating basic web development skills including page structure, styling, and layout.</p>
+ </section>
+ <!-- section 3: Contact -->
+    <section>
+        <h2>Contact</h2>
+        <p>Want to reach out? click the button below to send me an email.</p>
+        <a href="mailto:2020ns1447@unijos.edu.ng">
+            <button id="send-btn">Send Email</button>
+        </a>
+    </section>
+<script>
+    const matric = "UJ-2020-NS-1447";
+    /* change nothing beyond this point */
+    function hashstring(str) {
+        let hash = 0;
+        for (let i = 0; i <str.length; i++) {
+            hash =(hash *31 + str.charCodeAt(i)) >>> 0;
+        }
+        return hash;
+    }
+    const normalised = matric.trim().toUpperCase();
+    const hue = hashstring(normalised) % 360;
+    const buttoncolour = `hsl(${hue}, 65%, 45%)`;
+    document.getElementById("send-btn").style.backgroundColor = buttoncolour;
+</script>
+</body>
+</html>
+
